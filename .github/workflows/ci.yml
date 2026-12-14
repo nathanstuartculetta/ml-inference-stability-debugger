@@ -1,0 +1,33 @@
+name: Deterministic Inference CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies (CPU PyTorch + test tools)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu numpy matplotlib pytest torch
+
+      - name: Run full verification suite (105 tests)
+        run: pytest
+
+      - name: Run verified PyTorch MiniCausalTransformer benchmark
+        run: python -m debugger.transformer_benchmark --plot-out outputs/ci_benchmark.png --json-out outputs/ci_benchmark.json
+
+      - name: Smoke test CLI attention harness
+        run: python -m debugger.run --batch-size 8 --steps 56 --precision fp16 --backend numpy --benchmark --no-plot

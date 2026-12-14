@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml-inference-stability-debugger"
+version = "0.2.0"
+description = "Reproducible PyTorch & NumPy CLI harness for isolating FP16 numerical overflow, autograd memory leaks, and nondeterminism in transformer inference pipelines."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Nathan Stuart Culetta" }]
+dependencies = [
+    "numpy>=1.24.0",
+    "matplotlib>=3.6.0",
+    "torch>=2.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0"]
+hf = ["transformers>=4.40.0", "accelerate>=0.30.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
